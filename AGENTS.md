@@ -1,10 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+本指南适用于整个 edusys 仓库。环境配置和端口见 [快速启动](README.md#快速启动)。
 
 ## 项目概览
 
-高校学生军训信息化管理系统——面向新生军训的服装、考勤、成绩全流程管理平台。1 个 Java 后端 + 3 个 Vue 3 前端（管理后台、学生端、自助采集端）。
+高校学生军训信息化管理系统——面向新生军训的服装、考勤、成绩全流程管理平台。1 个 Java 后端 + 3 个 Vue 3 前端（管理后台、教官端、学生自助端）。
 
 | 目录 | 用途 | 技术栈 |
 |---|---|---|
@@ -27,17 +27,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 常用命令
 
+从仓库根目录分别执行后端命令。启动前检查开发环境中的 MySQL、Redis 和上传目录。
+
 ```bash
-# 后端启动 (dev, 端口8080)
-cd edusys-java-master && mvn spring-boot:run
-
-# 后端测试
-cd edusys-java-master && mvn test
-
-# 任一前端开发服务器启动
-cd edusys-<name>-master && npm run dev
-cd edusys-<name>-master && npm run build
+mvn -f edusys-java-master/pom.xml spring-boot:run
+mvn -f edusys-java-master/pom.xml test
 ```
+
+前端命令在所改模块的目录内执行。以下以管理端为例，教官端和学生端使用各自的目录。
+
+```bash
+cd edusys-admin-master
+npm install
+npm run dev
+```
+
+在同一模块目录运行 `npm run build` 检查构建。
 
 启动后 API 文档: `/doc.html` (Knife4j), `/swagger-ui.html`
 
@@ -96,3 +101,7 @@ src/
 - **edusys-admin-master**（后台系统）: Element Plus 中文版。登录后 token 存入 sessionStorage + Vuex，`/index` 路由 `beforeEnter` 调 `api.isLogin()` 校验。涵盖系统管理(部门/角色/权限/菜单)、人事管理(学生/工作人员)、服装管理(尺码字典/发放/审核)、军训管理(文件/分配/考勤/成绩)
 - **edusys-client-master**（教官管理终端）: Element Plus。路由: `/login`(公开), `/index/user`, `/index/count`, `/index/score`(需登录)。供教官查看连队学生、录入考勤与成绩
 - **edusys-vue-master**（尺码登记终端）: LayUI Vue。多步向导 `/user/authorize` → `/user/form` → `/user/complete`，Vuex 保存 `step`、`studentInfo`、`parseInfo`（身高/体重/鞋码及对应服装尺码）
+
+## 许可协议
+
+项目采用 [MIT-NC](LICENSE)。分发时保留版权声明和完整条款，第三方组件沿用各自许可。
