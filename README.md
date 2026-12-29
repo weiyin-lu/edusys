@@ -1,3 +1,4 @@
+<p align="center"><img src="docs/mark.svg" width="88" height="88" alt="edusys"></p>
 <h1 align="center">edusys · 高校学生军训信息化管理系统</h1>
 <p align="center">学生自助登记服装尺码，教官按连队记录考勤与成绩，管理人员集中审核和汇总。</p>
 
@@ -5,13 +6,18 @@
   <img src="https://img.shields.io/badge/Java-17-0078D4" alt="Java 17">
   <img src="https://img.shields.io/badge/Spring%20Boot-3.1.1-508326" alt="Spring Boot 3.1.1">
   <img src="https://img.shields.io/badge/Vue-3-00796b" alt="Vue 3">
+  <img src="https://img.shields.io/badge/MySQL-8.0-32658a" alt="MySQL 8.0">
   <a href="LICENSE"><img src="docs/license.svg" alt="MIT-NC"></a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/weiyin-lu/edusys/archive/refs/heads/master.zip"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%BA%90%E7%A0%81-ZIP-23659b?style=for-the-badge&amp;logo=github" alt="下载 edusys 源码 ZIP"></a>
+  <a href="#快速启动"><img src="https://img.shields.io/badge/%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8-334155?style=for-the-badge" alt="快速启动"></a>
+</p>
+<p align="center">
   <a href="#功能概览">功能概览</a> ·
-  <a href="#快速启动">快速启动</a> ·
-  <a href="#开发指南">开发指南</a> ·
+  <a href="AGENTS.md">开发说明</a> ·
+  <a href="#技术栈">技术栈</a> ·
   <a href="#许可协议">许可协议</a>
 </p>
 
@@ -64,7 +70,7 @@ mvn spring-boot:run
 
 三个前端默认请求 `http://localhost:8080`。如果更改了后端地址，请同步修改对应前端 `src/axios/axios.js` 中的 `baseURL`。
 
-## 开发指南
+## 技术栈
 
 | 模块 | 技术与代码位置 |
 | --- | --- |
